@@ -1,25 +1,64 @@
-/* Copied from the design file: "Analysing your menu" animation */
-@keyframes scan{0%{top:6%}50%{top:90%}100%{top:6%}}
-@keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
-@keyframes glow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.7;transform:scale(1.05)}}
-@keyframes lineIn{0%{width:0}100%{width:var(--w)}}
+/* Copied from the design file (Menu_Builder_Prototype2.html) */
+/* The design file has no CSS reset, so match the browser defaults it was drawn with */
+.mb *{box-sizing:content-box}
+.mb button{box-sizing:border-box;line-height:normal}
+.mb .cta{transition:background 320ms cubic-bezier(.23,1,.32,1)}
+.mb .cta:hover{background:#E65034!important;color:#FFFFFF!important}
+.mb .cta:active,.mb .cta:focus-visible{outline:none;box-shadow:0 0 0 4px #FEDED7}
+.mb .tile{transition:border-color 320ms cubic-bezier(.23,1,.32,1)}
+.mb .tile:hover{border-color:#1D1D35!important}
+.mb .tile:focus-visible{outline:none;box-shadow:0 0 0 4px #E5E5F1}
+.mb input:focus,.mb textarea:focus{outline:none;border-color:#57579E!important;box-shadow:0 0 0 4px #E5E5F1}
+.mb input::placeholder{color:#98A2B3}
+.mb textarea::placeholder{color:#757575}
+.mb .opt{transition:border-color 320ms cubic-bezier(.23,1,.32,1)}
+.mb .opt:hover{border-color:#1D1D35!important}
+.mb .opt:focus-within,.mb button.opt:focus-visible{outline:none;box-shadow:0 0 0 4px #E5E5F1}
+
+/* Upload sheet */
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}
+.mb .sheet{animation:sheetUp 320ms cubic-bezier(.23,1,.32,1) both}
+.mb .scrim{animation:scrimIn 320ms ease-out both}
+@media (prefers-reduced-motion: reduce){.mb .sheet,.mb .scrim{animation:none}}
+
+/* Voice waveform */
+@keyframes waveBar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.mb .wave span{transform-origin:50% 50%;animation:waveBar 900ms ease-in-out infinite}
+.mb .wave span:nth-child(3n){animation-delay:-300ms}.mb .wave span:nth-child(3n+1){animation-delay:-600ms}.mb .wave span:nth-child(4n){animation-duration:700ms}
+@media (prefers-reduced-motion: reduce){.mb .wave span{animation:none}}
+
+/* "Analysing / Building / Creating your menu" */
 @keyframes cycle{0%{opacity:0;transform:translateY(6px)}6%,30%{opacity:1;transform:translateY(0)}36%,100%{opacity:0;transform:translateY(-6px)}}
-.r-halo{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#FDE3DC 0,rgba(253,227,220,0) 70%);animation:glow 2.4s ease-in-out infinite}
-.r-card{position:relative;width:190px;height:248px;background:#FBF8F3;border:1px solid #E6E9F0;border-radius:8px;box-shadow:0 16px 36px rgba(16,24,40,.14);overflow:hidden;animation:float 3s ease-in-out infinite;padding:24px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px}
-.r-card i{display:block;height:7px;border-radius:4px;background:#E6DED5;width:0;animation:lineIn .6s ease-out forwards}
-.r-card i.h{height:9px;background:#CCB6A4;margin:6px auto 2px}
-.r-scan{position:absolute;left:0;right:0;height:3px;background:#F95738;box-shadow:0 0 14px 2px rgba(249,87,56,.6);animation:scan 2.2s ease-in-out infinite}
-.r-status{position:relative;height:22px;width:100%}
-.r-status span{position:absolute;left:0;right:0;text-align:center;font-size:16px;color:#40495C;opacity:0;animation:cycle 4.5s linear infinite}
-.r-status span:nth-child(2){animation-delay:1.5s}
-.r-status span:nth-child(3){animation-delay:3s}
+.mb .r-status{position:relative;height:22px;width:100%}
+.mb .r-status span{position:absolute;left:0;right:0;text-align:center;font-size:16px;color:#40495C;opacity:0;animation:cycle 4.5s linear infinite}
+.mb .r-status span:nth-child(2){animation-delay:1.5s}
+.mb .r-status span:nth-child(3){animation-delay:3s}
+@keyframes ryIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes ryTick{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes ryBar{from{width:0}to{width:100%}}
+.mb .ry-row{opacity:0;animation:ryIn 420ms cubic-bezier(.23,1,.32,1) var(--d) both}
+.mb .ry-tick{transform:scale(0);animation:ryTick 380ms cubic-bezier(.3,1.5,.5,1) calc(var(--d) + 380ms) both}
+.mb .ry-bar i{animation:ryBar 4600ms cubic-bezier(.4,0,.2,1) both}
 
-/* Voice waveform moves only while recording */
-@keyframes wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-.wave.on span{animation:wave .9s ease-in-out infinite}
-.wave.on span:nth-child(3n){animation-delay:.2s}
-.wave.on span:nth-child(3n+1){animation-delay:.45s}
+/* "Menu added" */
+@keyframes maPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes maDraw{to{stroke-dashoffset:0}}
+@keyframes maRing{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes maUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.mb .ma-badge{animation:maPop 600ms cubic-bezier(.3,1.4,.5,1) 100ms both}
+.mb .ma-badge path{stroke-dasharray:40;stroke-dashoffset:40;animation:maDraw 450ms ease-out 550ms forwards}
+.mb .ma-ring{animation:maRing 500ms cubic-bezier(.23,1,.32,1) 400ms both}
+.mb .ma-up{animation:maUp 450ms cubic-bezier(.22,1,.36,1) 750ms both}
+@keyframes maPulse{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes maRay{0%{opacity:0;transform:rotate(var(--r)) translateY(-40px) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--r)) translateY(-66px) scaleY(1)}}
+.mb .ma-pulse{opacity:0;animation:maPulse 900ms cubic-bezier(.23,1,.32,1) 650ms both}
+.mb .ma-ray{position:absolute;left:50%;top:50%;width:4px;height:12px;margin:-6px 0 0 -2px;border-radius:4px;opacity:0;animation:maRay 700ms ease-out 600ms both}
+@media (prefers-reduced-motion: reduce){
+.mb .r-status span{animation:none}.mb .r-status span:first-child{opacity:1}
+.mb .ma-badge,.mb .ma-badge path,.mb .ma-ring,.mb .ma-up{animation:none;stroke-dashoffset:0}
+.mb .ry-row,.mb .ry-tick,.mb .ry-bar i,.mb .ma-pulse,.mb .ma-ray{animation:none}.mb .ry-row{opacity:1}.mb .ry-tick{transform:none}.mb .ry-bar i{width:100%}.mb .ma-pulse,.mb .ma-ray{opacity:0}}
 
-/* Fills a phone screen; sits centred at the design's 390x844 on anything bigger */
+/* Not in the design: fills a phone screen; sits centred at the design's 390x844 on anything bigger */
 .stage{min-height:100vh;min-height:100dvh;background:#faf9f5;display:flex;align-items:center;justify-content:center}
 .phone{height:100vh;height:100dvh}
